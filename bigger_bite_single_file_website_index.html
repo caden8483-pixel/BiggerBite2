@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bigger Bite — Take a Bigger Bite Out of Flavor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --red:#C62828;
+      --green:#2E7D32;
+      --charcoal:#222226;
+      --muted:#f5f5f5;
+      --accent:#FFD54F;
+      --glass: rgba(255,255,255,0.06);
+      --radius:14px;
+      --maxw:1200px;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg, #fff 0%, #fff 60%, #f8f8f8 100%);color:var(--charcoal);-webkit-font-smoothing:antialiased}
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    /* Header */
+    header{position:sticky;top:12px;z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;background:transparent;padding:8px 12px;border-radius:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--green));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+    .brand h1{margin:0;font-size:18px;line-height:1}
+    nav ul{display:flex;gap:14px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{color:var(--charcoal);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{background:var(--glass)}
+    .cta-order{background:var(--charcoal);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+    .mobile-toggle{display:none;border:0;background:transparent;font-size:20px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero-card{background:linear-gradient(180deg, #fff, #fff);padding:28px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(15,15,15,0.06)}
+    .hero h2{font-size:36px;margin:0 0 8px}
+    .slogan{color:var(--red);font-weight:700;margin-bottom:14px}
+    .hero p{margin:0 0 20px;color:#555}
+    .hero .actions{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--red);color:white}
+    .btn-ghost{background:transparent;border:2px solid var(--charcoal)}
+
+    .hero-preview{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .pizza-plate{width:100%;max-width:420px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.12);transform:translateY(0);transition:transform .35s ease}
+    .pizza-plate:hover{transform:translateY(-6px)}
+    .pizza-plate img{display:block;width:100%;height:auto}
+
+    /* Menu */
+    .section{margin:52px 0}
+    .section h3{margin:0 0 12px}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);display:flex;gap:12px;align-items:center}
+    .thumb{width:88px;height:88px;border-radius:10px;overflow:hidden;flex-shrink:0}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .meta h4{margin:0 0 6px;font-size:16px}
+    .meta p{margin:0;color:#666;font-size:14px}
+    .price{margin-left:auto;font-weight:800}
+
+    /* Filters */
+    .filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid #eee;font-weight:700;cursor:pointer}
+    .chip.active{background:var(--red);color:#fff;border-color:transparent}
+
+    /* About / Location */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .map{background:#eee;height:240px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#666}
+    .hours{background:white;padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .hours li{display:flex;justify-content:space-between;padding:6px 0}
+
+    /* Contact */
+    form{display:grid;gap:8px;background:white;padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid #e8e8e8;font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+
+    /* Footer */
+    footer{padding:26px 0;color:#fff;background:linear-gradient(90deg,var(--charcoal),#111);border-radius:12px;margin-top:18px}
+    .socials{display:flex;gap:12px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.06);text-decoration:none;color:#fff}
+
+    /* Responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .two-col{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+      nav ul{display:none}
+      .mobile-toggle{display:block}
+      .hero h2{font-size:26px}
+      .menu-grid{grid-template-columns:1fr}
+      .logo{width:44px;height:44px;font-size:18px}
+      .container{padding:14px}
+    }
+
+    /* small animation */
+    .fade-up{opacity:0;transform:translateY(10px);transition:all .6s ease}
+    .fade-up.in{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">BB</div>
+          <div>
+            <h1>Bigger Bite</h1>
+            <div style="font-size:12px;color:#777;margin-top:2px">Take a Bigger Bite Out of Flavor</div>
+          </div>
+        </div>
+
+        <nav>
+          <button class="mobile-toggle" aria-expanded="false">☰</button>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="cta-order" href="#order">Order</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-card fade-up">
+          <div class="slogan">Hand-stretched. Wood-fired. Legendary.</div>
+          <h2>Welcome to Bigger Bite</h2>
+          <p>Bold flavors, big slices, and local ingredients. We craft pizzas the way they should be — generous, fresh, and unforgettable.</p>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+            <button class="btn btn-ghost" id="orderBtn">Order Online</button>
+          </div>
+
+          <div style="margin-top:18px;color:#666;font-size:14px">Open daily • Delivery & Pickup available</div>
+        </div>
+
+        <div class="hero-preview fade-up">
+          <div class="pizza-plate" aria-hidden>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600'><rect fill='%23FCEBD8' width='100%' height='100%'/><g transform='translate(150,60)'><circle r='180' cx='300' cy='200' fill='%23FFD9A6' stroke='%23C98C48' stroke-width='18'/><g fill='%23C62828'><circle cx='260' cy='180' r='16'/><circle cx='320' cy='150' r='14'/><circle cx='350' cy='220' r='13'/><circle cx='250' cy='230' r='12'/></g></g></svg>" alt="Delicious pizza" />
+          </div>
+          <div style="width:100%;display:flex;gap:10px;justify-content:center">
+            <div style="background:var(--muted);padding:8px;border-radius:10px;font-weight:700">Hot & Fresh</div>
+            <div style="background:var(--muted);padding:8px;border-radius:10px;font-weight:700">Local Ingredients</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="section">
+        <h3>Menu</h3>
+        <div class="filters" role="tablist" aria-label="Menu categories">
+          <div class="chip active" data-filter="all">All</div>
+          <div class="chip" data-filter="pizza">Pizzas</div>
+          <div class="chip" data-filter="sides">Sides</div>
+          <div class="chip" data-filter="drinks">Drinks</div>
+          <div class="chip" data-filter="desserts">Desserts</div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Pizzas -->
+          <article class="card" data-type="pizza">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1601924638867-3ec2f2f0b0dd?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Margherita"></div>
+            <div class="meta">
+              <h4>Margherita</h4>
+              <p>San Marzano tomatoes, fresh basil, fior di latte.</p>
+            </div>
+            <div class="price">$12</div>
+          </article>
+
+          <article class="card" data-type="pizza">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1548365328-9b83d2e1e9c5?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Pepperoni"></div>
+            <div class="meta">
+              <h4>Pepperoni Classic</h4>
+              <p>Double pepperoni, house tomato sauce, aged mozzarella.</p>
+            </div>
+            <div class="price">$14</div>
+          </article>
+
+          <article class="card" data-type="pizza">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1604908813223-2b1c3b7b9e2c?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Veggie"></div>
+            <div class="meta">
+              <h4>Garden Veggie</h4>
+              <p>Roasted peppers, zucchini, mushrooms, olives.</p>
+            </div>
+            <div class="price">$13</div>
+          </article>
+
+          <!-- Sides -->
+          <article class="card" data-type="sides">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Garlic knots"></div>
+            <div class="meta">
+              <h4>Garlic Knots</h4>
+              <p>Herb butter, parmesan.</p>
+            </div>
+            <div class="price">$6</div>
+          </article>
+
+          <article class="card" data-type="sides">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Wings"></div>
+            <div class="meta">
+              <h4>Spicy Wings</h4>
+              <p>Choice of sauces.</p>
+            </div>
+            <div class="price">$9</div>
+          </article>
+
+          <!-- Drinks -->
+          <article class="card" data-type="drinks">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1546549036-8b4d6c5807b7?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Soda"></div>
+            <div class="meta">
+              <h4>House Soda</h4>
+              <p>Assorted flavors.</p>
+            </div>
+            <div class="price">$3</div>
+          </article>
+
+          <!-- Desserts -->
+          <article class="card" data-type="desserts">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1606755892778-9e8b9f7f2e5b?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Tiramisu"></div>
+            <div class="meta">
+              <h4>Tiramisu</h4>
+              <p>Classic espresso-soaked delight.</p>
+            </div>
+            <div class="price">$7</div>
+          </article>
+
+          <article class="card" data-type="desserts">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1551022370-7d6656b6d8b7?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Gelato"></div>
+            <div class="meta">
+              <h4>Gelato</h4>
+              <p>Seasonal flavors, scoop.</p>
+            </div>
+            <div class="price">$5</div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="about" class="section two-col">
+        <div>
+          <h3>About Bigger Bite</h3>
+          <p>Bigger Bite was born out of a simple idea: pizza should be generous, bold, and made with pride. Our founders — childhood friends and lifelong pizza lovers — set out to create a neighborhood spot where every slice feels like the best slice you’ve ever had. We source locally when we can, use wood-fired techniques for that perfect char, and stack toppings with joy.</p>
+          <p>Whether you're grabbing a quick slice on your lunch break, feeding a family, or celebrating with friends, we're here to make every meal more delicious. Take a bigger bite — you deserve it.</p>
+        </div>
+
+        <aside>
+          <div class="hours">
+            <h4 style="margin-top:0">Hours & Info</h4>
+            <ul style="list-style:none;padding:0;margin:0;font-size:14px;color:#444">
+              <li>Mon–Thu <span style="margin-left:8px">11:00 AM — 10:00 PM</span></li>
+              <li>Fri–Sat <span style="margin-left:8px">11:00 AM — 11:30 PM</span></li>
+              <li>Sun <span style="margin-left:8px">12:00 PM — 9:00 PM</span></li>
+            </ul>
+            <div style="margin-top:10px;font-size:13px;color:#666">Delivery & Pickup • Catering available</div>
+          </div>
+
+          <div style="margin-top:12px" class="map">Map placeholder (add embed)</div>
+        </aside>
+      </section>
+
+      <section id="location" class="section">
+        <h3>Location</h3>
+        <div class="two-col">
+          <div>
+            <p>123 Flavor Lane<br/>Your Town, ST 00000</p>
+            <p style="color:#666">Call us: (555) 123-4567</p>
+            <div style="margin-top:12px">
+              <a class="btn btn-primary" href="#contact">Get Directions</a>
+            </div>
+          </div>
+          <div>
+            <div class="hours">
+              <h4 style="margin-top:0">Today's Hours</h4>
+              <ul style="list-style:none;padding:0;margin:0">
+                <li>Open now • 11:00 AM — 10:00 PM</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h3>Contact Us</h3>
+        <div class="two-col">
+          <form id="contactForm" onsubmit="return submitForm(event)">
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your name">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="How can we help?"></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn btn-primary" type="submit">Send Message</button>
+              <div id="formStatus" style="color:#666;font-size:14px"></div>
+            </div>
+          </form>
+
+          <aside>
+            <h4 style="margin-top:0">Order & Catering</h4>
+            <p>Want to place a large order? Email catering@biggerbite.example or call (555) 123-4567.</p>
+            <div style="margin-top:12px">
+              <button class="btn btn-ghost" id="fakeOrder">Open Ordering UI</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <strong>Bigger Bite</strong>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75)">Take a Bigger Bite Out of Flavor</div>
+          </div>
+
+          <div class="socials" aria-label="Social media links">
+            <a href="#" title="Instagram" aria-label="Instagram"> 
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M16 11.37a4 4 0 1 1-4.37-4.37"></path></svg>
+            </a>
+            <a href="#" title="Facebook" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a4 4 0 0 0-4 4v3H7v4h4v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3"></path></svg>
+            </a>
+            <a href="#" title="Twitter" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9.07 9.07 0 0 1-2.88 1.11A4.52 4.52 0 0 0 16.11 0c-2.5 0-4.5 2.1-4.5 4.7 0 .37.04.73.12 1.08A12.94 12.94 0 0 1 1.64 1.15 4.58 4.58 0 0 0 3.1 7.7 4.38 4.38 0 0 1 .9 6.9v.06c0 2.2 1.6 4 3.7 4.43a4.5 4.5 0 0 1-2 .08A4.52 4.52 0 0 0 6.2 15.6 9.08 9.08 0 0 1 0 17.56 12.78 12.78 0 0 0 6.9 20c8.3 0 12.8-7.5 12.8-14v-.63A9.2 9.2 0 0 0 23 3z"></path></svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // Simple DOM helpers
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    // Mobile nav toggle
+    const toggle = document.querySelector('.mobile-toggle');
+    const navList = document.querySelector('nav ul');
+    toggle?.addEventListener('click', ()=>{
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      if(open){navList.style.display='none'}else{navList.style.display='flex'}
+    });
+
+    // Menu filtering
+    const chips = $$('.chip');
+    const cards = $$('.menu-grid .card');
+    chips.forEach(chip=>chip.addEventListener('click',()=>{
+      chips.forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      cards.forEach(card=>{
+        if(f==='all' || card.dataset.type===f){card.style.display='flex'}else{card.style.display='none'}
+      });
+    }));
+
+    // Fade animations when in viewport
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in'); obs.unobserve(e.target)} });
+    },{threshold:0.15});
+    fadeEls.forEach(el=>obs.observe(el));
+
+    // Fake order UI (modal-like)
+    const orderBtn = document.getElementById('orderBtn');
+    const fakeOrder = document.getElementById('fakeOrder');
+    function openOrder(){
+      const modal = document.createElement('div');
+      modal.style.position='fixed';modal.style.left=0;modal.style.top=0;modal.style.right=0;modal.style.bottom=0;modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';modal.style.background='rgba(0,0,0,0.5)';
+      modal.innerHTML = `<div style="width:360px;background:white;padding:18px;border-radius:12px;text-align:center;"> <h3 style='margin:0 0 8px'>Order Online</h3><p style='color:#666'>This is a UI mock — integrate your ordering provider here (e.g. Toast, Square, DoorDash).</p><button style='margin-top:12px;padding:10px 14px;border-radius:10px;border:0;background:var(--charcoal);color:#fff' id='closeModal'>Close</button></div>`;
+      document.body.appendChild(modal);
+      modal.querySelector('#closeModal').addEventListener('click',()=>modal.remove());
+    }
+    orderBtn?.addEventListener('click', openOrder);
+    fakeOrder?.addEventListener('click', openOrder);
+
+    // Contact form (fake submit)
+    function submitForm(e){
+      e.preventDefault();
+      const name = $('#name').value.trim(); const email = $('#email').value.trim(); const msg = $('#message').value.trim();
+      const status = $('#formStatus');
+      if(!name||!email||!msg){ status.textContent='Please fill out all fields.'; status.style.color='crimson'; return false }
+      status.style.color='var(--green)'; status.textContent='Sending...';
+      setTimeout(()=>{ status.textContent='Thanks! We received your message.'; e.target.reset(); },900);
+      return false;
+    }
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length>1){ e.preventDefault(); document.querySelector(href).scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+
+  </script>
+</body>
+</html>
